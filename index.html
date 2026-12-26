@@ -69,6 +69,11 @@
   .strike { transform-origin: left center; transform: rotate(-.1deg) scaleX(0); }
   .strike.in { transform: rotate(-.1deg) scaleX(1); transition: transform .26s cubic-bezier(.4,0,.3,1); }
 
+  /* notations: green text, each line on its own black strip; clicks go through to the slide */
+  .note { position: absolute; left: 6%; right: 6%; bottom: 11%; z-index: 4; text-align: center; pointer-events: none;
+          font-size: calc(14 * var(--pt)); line-height: 1.55; text-wrap: balance; }
+  .note span { color: #3dff5a; background: #000; padding: .16em .5em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
   /* text box, vertically centered like the deck's title placeholder */
   .t { position: absolute; display: flex; flex-direction: column; justify-content: center; text-align: center; }
   .t.top { justify-content: flex-start; }
@@ -750,6 +755,17 @@ filmBar.addEventListener('pointerup', () => {
 filmBar.addEventListener('click', e => e.stopPropagation());
 
 const behaviours = { sentence, insects, process, trajectory, flow, jack, tools, workshop, loop, film };
+
+/* ---------- notations: slide number -> text, or { text, style } to move or resize one ---------- */
+const NOTES = {
+};
+function addNote(n, note) {
+  const { text, style = '' } = typeof note === 'string' ? { text: note } : note;
+  const box = document.createElement('div'), strip = document.createElement('span');
+  box.className = 'note'; box.style.cssText = style; strip.textContent = text;
+  box.append(strip); slides[n - 1].append(box);
+}
+Object.entries(NOTES).forEach(([n, note]) => addNote(+n, note));
 
 function go(n) {
   n = Math.max(0, Math.min(slides.length - 1, n));

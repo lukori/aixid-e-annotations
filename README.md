@@ -1,4 +1,8 @@
-# AIxID_E
+# AIxID_E_notations
+
+Started on 26.12.26 as a copy of AIxID_E, with notes on the slides: green text on a black strip, near the bottom of the slide unless it would cover something. All of them are in the `NOTES` object in `index.html`, by slide number. This copy has no git remote yet. Everything below comes from AIxID_E.
+
+## AIxID_E
 
 Started on 23.12.26 as a copy of "מצגת AIxID HIT". The two are separate: this copy has its own GitHub repository, `aixid-e`, so nothing here reaches the HIT site. Two changes. The film on slide 32 is the English MIKE film, `assets/film_mike_en.mp4`, made from "Mike_English video_small.mp4" (21 MB, H.264, 2:34) with one correction: "Luca" is "Luka" on the title card. The subtitles are as received. That slide opens on the film's title card instead of black (poster `assets/film_mike_en.jpg`, and the film starts 0.1 seconds in, past its one black frame). Space, a click on the picture or the button at the left of the timeline pauses and resumes; →, PageDown, Enter or a clicker moves on. Once the film has ended, Space or a click also moves on, and the button plays it again. The screen recording on slide 30 shows aixid.org in English (`assets/aixid_loop_en.mp4`, poster `assets/aixid_loop_en.jpg`), with the same size, length and scrolling as the Hebrew one. The Hebrew recording (`aixid_loop.mp4`, `image18.png`) and the Hebrew film (`film_mike.mp4`) are in the git history. Everything below comes from the HIT deck.
 
