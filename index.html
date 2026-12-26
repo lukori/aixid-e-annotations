@@ -773,6 +773,10 @@ const NOTES = {
   ],
   25: { text: 'Design is built on tools, and on creating our own tools for design.\nNow we can create our own digital tools too: a logical evolution, ushered in by vibe coding.', style: 'bottom:auto;top:5%' },   // above the tools, clear of the arrow
   26: 'And this is what we do in the AIxID course: we learn how to build our own tools for design\n(and master AI and design methodologies in the process).',
+  27: [   // on the white at both sides, so every image stays clickable
+    { text: 'In the first part of the course, through short exercises, students discover their power to explore, create and make games, experiments and tools.', style: 'left:2.5%;right:78.5%;bottom:auto;top:31%;font-size:calc(10 * var(--pt))' },
+    { text: 'Most of these examples are clickable: open them and play with the experiments.', style: 'left:78.5%;right:2.5%;bottom:auto;top:31%;font-size:calc(10 * var(--pt))' },
+  ],
 };
 function addNote(n, note) {
   const { text, style = '', when } = typeof note === 'string' ? { text: note } : note;
