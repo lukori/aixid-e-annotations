@@ -71,7 +71,7 @@
 
   /* notations: green text, each line on its own black strip; clicks go through to the slide */
   .note { position: absolute; left: 6%; right: 6%; bottom: 11%; z-index: 4; text-align: center; pointer-events: none;
-          font-size: calc(14 * var(--pt)); line-height: 1.55; text-wrap: balance; }
+          font-size: calc(14 * var(--pt)); line-height: 1.55; text-wrap: balance; white-space: pre-line; }
   .note span { color: #3dff5a; background: #000; padding: .16em .5em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
   /* text box, vertically centered like the deck's title placeholder */
@@ -763,6 +763,7 @@ const NOTES = {
   11: { text: 'When AI tools enter the stage, offering shortcuts and unearned skills, the challenge becomes clear: how do we avoid the slope, and make sure AI tools drive us up rather than crush us?', style: 'left:14%;right:11%;bottom:3%;font-size:calc(12 * var(--pt))' },   // below the chart, clear of the arrows; stays through all presses
   14: 'AI tools are tools. Just as we do not praise or blame the pencil, we do not praise or blame smart tools.',
   15: { text: 'But these tools are dynamic, and they can and should be used differently.', style: 'left:4%;right:24%;bottom:2.5%' },   // on the white, clear of the hands
+  17: { text: 'An overview of the four-year process, in broad strokes:\nProfessors have a constant responsibility to understand the tools and decide how and when to use them wisely.\nIn years 1 and 2 we touch AI tools only sporadically, and only after learning the “analog” skill without AI.', style: 'left:12%;right:10%;bottom:2.2%;font-size:calc(9.5 * var(--pt))' },   // between the principles and the footer
 };
 function addNote(n, note) {
   const { text, style = '' } = typeof note === 'string' ? { text: note } : note;
