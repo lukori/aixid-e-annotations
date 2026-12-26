@@ -777,6 +777,11 @@ const NOTES = {
     { text: 'In the first part of the course, through short exercises, students discover their power to explore, create and make games, experiments and tools.', style: 'left:2.5%;right:78.5%;bottom:auto;top:31%;font-size:calc(10 * var(--pt))' },
     { text: 'Most of these examples are clickable: open them and play with the experiments.', style: 'left:78.5%;right:2.5%;bottom:auto;top:31%;font-size:calc(10 * var(--pt))' },
   ],
+  29: [   // the idea above the logo; the deliverables and why it matters with AI below the title
+    { text: 'The course is based on my pedagogical concept, Social Project Based Learning:\nthe end result of the learning process should always be teaching others.', style: 'bottom:auto;top:16%;font-size:calc(12 * var(--pt))' },
+    { text: 'The deliverables are the tools the students make and, more importantly, tutorial videos\nthat explain how to use the tools, the thinking behind them and the process of making them.\nStudents and designers can then use the videos to learn, improve and create their own tools, creating ripples of learning.', style: 'left:4%;right:4%;bottom:auto;top:70.5%;font-size:calc(10 * var(--pt))' },
+    { text: 'This is especially important with AI tools: they are dynamic, and the rule book for learning to use them is being written now, by all of us.', style: 'left:4%;right:4%;bottom:auto;top:84%;font-size:calc(10 * var(--pt))' },
+  ],
 };
 function addNote(n, note) {
   const { text, style = '', when } = typeof note === 'string' ? { text: note } : note;
