@@ -758,6 +758,7 @@ const behaviours = { sentence, insects, process, trajectory, flow, jack, tools, 
 
 /* ---------- notations: slide number -> text, or { text, style } to move or resize one ---------- */
 const NOTES = {
+  10: { text: 'Industrial design was, and still is, a hands-on profession, built on skills and knowledge gained over years of study.', style: 'left:35%;right:4%' },   // right of the film
 };
 function addNote(n, note) {
   const { text, style = '' } = typeof note === 'string' ? { text: note } : note;
