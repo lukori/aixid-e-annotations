@@ -444,9 +444,10 @@
   <div id="film-bar"><button id="film-play" type="button" tabindex="-1" aria-label="Play / pause"><svg viewBox="0 0 24 24"><path class="play" d="M7 4.5v15l12.5-7.5z"/><path class="pause" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><div id="film-track"><div id="film-fill"></div></div><div id="film-time"></div></div>
 </section>
 
-<!-- 33: Marva; a click on the image opens its link in a new tab -->
+<!-- 33: Marva and the folding wig head; a click on an image opens its link in a new tab -->
 <section class="slide main">
-  <div class="pic" style="left:27.479%;top:14.2%;width:45.043%;height:72%"><a href="https://lukori.github.io/Marva_App/" target="_blank" rel="noopener"><img src="assets/marva.png" alt=""></a></div>
+  <div class="pic" style="left:4%;top:14.2%;width:45.043%;height:72%"><a href="https://lukori.github.io/Marva_App/" target="_blank" rel="noopener"><img src="assets/marva.png" alt=""></a></div>
+  <div class="pic" style="left:50.957%;top:14.2%;width:45.043%;height:72%"><a href="https://lukori.github.io/folding-wig-head/" target="_blank" rel="noopener"><img src="assets/folding-wig-head.png" alt=""></a></div>
 </section>
 
 <!-- 34 -->
@@ -787,6 +788,7 @@ const NOTES = {
   ],
   30: { text: 'For the last three years, the course has published all its projects on a website, with links to the tools, full tutorial videos in English and Hebrew, and experiments from throughout the course.', style: 'left:2.5%;right:34%;bottom:3.5%;font-size:calc(11 * var(--pt))' },   // low on the recording, left of the link
   32: { text: 'An example from the current course: a tool for learning and understanding mechanisms.', style: 'bottom:5%' },   // on the still only; gone once the film plays
+  33: { text: 'And now students are starting to create their own “on the fly” tools as part of the design process in different courses, as a way to understand, explore and explain their designs and ideas.', style: 'left:14%;right:11%;bottom:3%;font-size:calc(12 * var(--pt))' },
 };
 function addNote(n, note) {
   const { text, style = '', when } = typeof note === 'string' ? { text: note } : note;
