@@ -36,6 +36,7 @@
   #film.playing #film-play .pause { display: inline; }
   #film-track { flex: 1; height: calc(3 * var(--pt)); background: rgba(255,255,255,.35); }
   #film-fill { height: 100%; width: 0; background: #e5381f; }
+  #film.started .note { visibility: hidden; }   /* the note belongs to the opening still only */
   #film-time { color: #fff; font-size: calc(10 * var(--pt)); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   #sentence line { stroke: #000; stroke-width: 4.2; stroke-dasharray: 1 1; }
@@ -702,7 +703,7 @@ const playFilm = () => filmVideo.play().catch(() => {});
 const film = {
   started: false,
   held: false,   // paused on purpose, so jumping on the timeline doesn't start it again
-  enter() { this.started = this.held = false; filmVideo.pause(); filmVideo.currentTime = FILM_START; document.body.classList.add('idle'); },
+  enter() { this.started = this.held = false; filmVideo.pause(); filmVideo.currentTime = FILM_START; document.getElementById('film').classList.remove('started'); document.body.classList.add('idle'); },
   next() {
     if (this.started) return false;
     this.started = true;
@@ -721,6 +722,7 @@ const film = {
 };
 ['play', 'pause', 'ended'].forEach(ev => filmVideo.addEventListener(ev, () =>
   document.getElementById('film').classList.toggle('playing', !filmVideo.paused && !filmVideo.ended)));
+filmVideo.addEventListener('play', () => document.getElementById('film').classList.add('started'));
 const filmPlay = document.getElementById('film-play');
 ['pointerdown', 'pointerup'].forEach(ev => filmPlay.addEventListener(ev, e => e.stopPropagation()));   // not a jump on the timeline
 filmPlay.addEventListener('mousedown', e => e.preventDefault());      // no focus, so keys keep working as usual
@@ -784,6 +786,7 @@ const NOTES = {
     { text: 'This is especially important with AI tools: they are dynamic, and the rule book for learning to use them is being written now, by all of us.', style: 'left:75%;right:2.5%;bottom:auto;top:50%;font-size:calc(10 * var(--pt))' },
   ],
   30: { text: 'For the last three years, the course has published all its projects on a website, with links to the tools, full tutorial videos in English and Hebrew, and experiments from throughout the course.', style: 'left:2.5%;right:34%;bottom:3.5%;font-size:calc(11 * var(--pt))' },   // low on the recording, left of the link
+  32: { text: 'An example from the current course: a tool for learning and understanding mechanisms.', style: 'bottom:5%' },   // on the still only; gone once the film plays
 };
 function addNote(n, note) {
   const { text, style = '', when } = typeof note === 'string' ? { text: note } : note;
