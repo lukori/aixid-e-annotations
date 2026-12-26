@@ -756,7 +756,8 @@ filmBar.addEventListener('click', e => e.stopPropagation());
 
 const behaviours = { sentence, insects, process, trajectory, flow, jack, tools, workshop, loop, film };
 
-/* ---------- notations: slide number -> text, or { text, style } to move or resize one ---------- */
+/* ---------- notations: slide number -> text, or { text, style } to move or resize one, or a list of them;
+   `when` ties a note to an element of the slide: it shows only once that element has entered (class `in`) ---------- */
 const NOTES = {
   2: { text: 'How not to lose your legs when you learn to fly', style: 'bottom:5.5%' },   // on the footer line, below the drawn words
   10: { text: 'Industrial design was, and still is, a hands-on profession, built on skills and knowledge gained over years of study.', style: 'left:35%;right:4%' },   // right of the film
@@ -764,14 +765,24 @@ const NOTES = {
   14: 'AI tools are tools. Just as we do not praise or blame the pencil, we do not praise or blame smart tools.',
   15: { text: 'But these tools are dynamic, and they can and should be used differently.', style: 'left:4%;right:24%;bottom:2.5%' },   // on the white, clear of the hands
   17: { text: 'An overview of the four-year process, in broad strokes:\nProfessors have a constant responsibility to understand the tools and decide how and when to use them wisely.\nIn years 1 and 2 we touch AI tools only sporadically, and only after learning the “analog” skill without AI.', style: 'left:12%;right:10%;bottom:2.2%;font-size:calc(9.5 * var(--pt))' },   // between the principles and the footer
+  18: [   // one above each item, entering with it; the last under the closing line
+    { text: 'Your voice, your stand,\nyour concept.', style: 'left:13%;right:63.8%;bottom:67%;font-size:calc(11 * var(--pt))' },
+    { text: 'AI is a tool, not a magic solution. Use it only when it adds value.', style: 'left:37%;right:37%;bottom:67%;font-size:calc(11 * var(--pt))', when: '.step:nth-of-type(2)' },
+    { text: 'The difference between value and slop is your input.', style: 'left:63.5%;right:12.7%;bottom:67%;font-size:calc(11 * var(--pt))', when: '.step:nth-of-type(3)' },
+    { text: 'Smart tools are always part of the process itself.', style: 'left:12%;right:62.8%;bottom:auto;top:77%;font-size:calc(11 * var(--pt))', when: '#flow-end' },
+  ],
 };
 function addNote(n, note) {
-  const { text, style = '' } = typeof note === 'string' ? { text: note } : note;
+  const { text, style = '', when } = typeof note === 'string' ? { text: note } : note;
   const box = document.createElement('div'), strip = document.createElement('span');
   box.className = 'note'; box.style.cssText = style; strip.textContent = text;
   box.append(strip); slides[n - 1].append(box);
+  if (when) {
+    box.id = `note-${n}-${slides[n - 1].querySelectorAll('.note').length}`;
+    document.head.append(Object.assign(document.createElement('style'), { textContent: `.slide:has(${when}:not(.in)) #${box.id} { visibility: hidden; }` }));
+  }
 }
-Object.entries(NOTES).forEach(([n, note]) => addNote(+n, note));
+Object.entries(NOTES).forEach(([n, notes]) => [notes].flat().forEach(note => addNote(+n, note)));
 
 function go(n) {
   n = Math.max(0, Math.min(slides.length - 1, n));

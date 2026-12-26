@@ -1,6 +1,6 @@
 # AIxID_E_notations
 
-Started on 26.12.26 as a copy of AIxID_E, with notes on the slides: green text on a black strip, near the bottom of the slide unless it would cover something. All of them are in the `NOTES` object in `index.html`, by slide number. This copy has no git remote yet. Everything below comes from AIxID_E.
+Started on 26.12.26 as a copy of AIxID_E, with notes on the slides: green text on a black strip, near the bottom of the slide unless it would cover something. All of them are in the `NOTES` object in `index.html`, by slide number; a slide can have several, and `when` makes one enter together with an element of the slide (slide 18). This copy has no git remote yet. Everything below comes from AIxID_E.
 
 ## AIxID_E
 
